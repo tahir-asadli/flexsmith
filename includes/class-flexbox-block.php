@@ -42,8 +42,8 @@ final class Flexbox_Block
 
 	private const BREAKPOINTS = array(
 		'' => 'only screen',
-		'tablet' => '(min-width: 481px) and (max-width: 782px)',
-		'mobile' => '(max-width: 480px)',
+		'tablet' => '(min-width: 769px) and (max-width: 1024px)',
+		'mobile' => '(max-width: 768px)',
 	);
 
 	private function attribute_key(string $breakpoint, string $name): string
@@ -71,7 +71,6 @@ final class Flexbox_Block
 		$classes = array('taufb');
 
 		foreach (self::CLASS_PROPS as $slug => $name) {
-
 			foreach (array_keys(self::BREAKPOINTS) as $breakpoint) {
 
 				$key = $this->attribute_key($breakpoint, $slug);
@@ -102,7 +101,6 @@ final class Flexbox_Block
 
 			foreach (self::STYLE_PROPS as $name => $property) {
 				$key = $this->attribute_key($breakpoint, $name);
-				debug_log('key: ' . $key);
 				if (empty($this->attributes[$key])) {
 					continue;
 				}
@@ -124,7 +122,7 @@ final class Flexbox_Block
 			}
 		}
 		if (!empty($css)) {
-			wp_register_style('flexsmith', false, [], '0.1.1');
+			wp_register_style('flexsmith', false, [], FLEXSMITH_VERSION);
 			wp_enqueue_style('flexsmith');
 			wp_add_inline_style(
 				'flexsmith',

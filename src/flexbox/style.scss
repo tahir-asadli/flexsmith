@@ -109,7 +109,7 @@
 	position: sticky;
 }
 
-@media (480px < width <= 782px) {
+@media (769px < width <= 1024px) {
 	// Tablet Justify Content
 	.taufb--justify-tablet-flex-start {
 		justify-content: flex-start;
@@ -211,7 +211,7 @@
 	}
 }
 
-@media (width <= 480px) {
+@media (width <= 768px) {
 	// Mobile Justify Content
 	.taufb--justify-mobile-flex-start {
 		justify-content: flex-start;

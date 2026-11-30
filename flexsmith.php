@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Flexsmith
  * Description:       Flexsmith is Gutenberg block designed to enhance the WordPress block editor.
- * Version:           1.1.0
+ * Version:           1.1.2
  * Requires at least: 6.8
  * Requires PHP:      8.3
  * Author:            Tahir Asadli
@@ -16,6 +16,12 @@
 
 if (!defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
+}
+
+$flexsmith_plugin_data = get_plugin_data(__FILE__, false, false);
+
+if (!defined('FLEXSMITH_VERSION')) {
+	define('FLEXSMITH_VERSION', !empty($flexsmith_plugin_data['Version']) ? $flexsmith_plugin_data['Version'] : '1.0.0');
 }
 
 require_once __DIR__ . '/includes/class-flexbox-block.php';
